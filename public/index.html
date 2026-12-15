@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1f3d2f">
+  <title>ハンドベル合奏 🔔 タップでクリスマスソング</title>
+  <meta name="description" content="9つのハンドベルをタップして演奏。光るベルを追いかければ、ジングルベルやきよしこの夜がひけるようになります。">
+  <meta property="og:title" content="ハンドベル合奏 🔔 タップでクリスマスソング">
+  <meta property="og:description" content="光るベルをタップして、ジングルベル・もろびとこぞりて・きよしこの夜を演奏しよう。">
+  <meta property="og:image" content="/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>🔔 ハンドベル合奏</h1>
+      <nav class="songs" id="songs" aria-label="曲えらび"></nav>
+    </header>
+
+    <section class="sheet" id="sheet" aria-live="polite">
+      <p class="guide" id="guide">ベルをタップして、すきに鳴らしてみよう</p>
+      <div class="notes" id="notes"></div>
+      <div class="bar"><div id="bar"></div></div>
+      <div class="actions" id="actions" hidden>
+        <button type="button" class="chip" id="btnDemo">▶ お手本をきく</button>
+        <button type="button" class="chip" id="btnRestart">↺ はじめから</button>
+      </div>
+    </section>
+
+    <section class="bells" id="bells" aria-label="ハンドベル"></section>
+  </main>
+
+  <div class="modal" id="done" hidden>
+    <div class="card">
+      <div class="big">🎉</div>
+      <h2 id="doneTitle">えんそう できました！</h2>
+      <p id="doneText"></p>
+      <button type="button" class="btn" id="btnAgain">もう一度ひく</button>
+      <button type="button" class="btn sub" id="btnFree">フリー演奏にもどる</button>
+    </div>
+  </div>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
