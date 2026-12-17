@@ -8,10 +8,16 @@
   <meta name="description" content="9つのハンドベルをタップして演奏。光るベルを追いかければ、ジングルベルやきよしこの夜がひけるようになります。">
   <meta property="og:title" content="ハンドベル合奏 🔔 タップでクリスマスソング">
   <meta property="og:description" content="光るベルをタップして、ジングルベル・もろびとこぞりて・きよしこの夜を演奏しよう。">
-  <meta property="og:image" content="/og.png">
+  <meta property="og:image" content="https://xmas-handbell.naokiondawork.workers.dev/og.png">
+  <meta property="og:url" content="https://xmas-handbell.naokiondawork.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://xmas-handbell.naokiondawork.workers.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="ハンドベル">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="app">
@@ -31,6 +37,7 @@
     </section>
 
     <section class="bells" id="bells" aria-label="ハンドベル"></section>
+    <p class="hub-foot"><a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a></p>
   </main>
 
   <div class="modal" id="done" hidden>
@@ -40,6 +47,7 @@
       <p id="doneText"></p>
       <button type="button" class="btn" id="btnAgain">もう一度ひく</button>
       <button type="button" class="btn sub" id="btnFree">フリー演奏にもどる</button>
+      <a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a>
     </div>
   </div>
   <script src="app.js?v=2"></script>
