@@ -48,10 +48,37 @@
     }
     if (actx.state === 'suspended') actx.resume();
   }
+
+  // スマホでは「指を離したとき」がはじめての操作として扱われるので、そこで音を使えるようにする（iOS Safari / Android Chrome）
+  {
+    const evs = ['pointerup', 'touchend', 'click', 'keydown'];
+    const unlockAudio = () => {
+      audio();
+      if (!actx) return;
+      try {
+        // 古い iOS は無音を一度鳴らすと音が出せるようになる
+        const s = actx.createBufferSource();
+        s.buffer = actx.createBuffer(1, 1, 22050);
+        s.connect(actx.destination);
+        s.start(0);
+      } catch { /* 鳴らせなくても続ける */ }
+      if (actx.state === 'running') evs.forEach((t) => removeEventListener(t, unlockAudio, true));
+    };
+    evs.forEach((t) => addEventListener(t, unlockAudio, { capture: true, passive: true }));
+  }
   const PARTIALS = [[1, 1, 2.6], [2.0, 0.5, 1.6], [3.01, 0.32, 1.0], [4.17, 0.2, 0.7], [5.43, 0.12, 0.45], [6.8, 0.06, 0.3]];
+  let waiting = false;
   function ring(i, vol = 0.18) {
     audio();
     if (!actx) return;
+    // スマホの最初のタップは、指を離すまで音を出せない。そのときは解禁されしだい鳴らす
+    if (actx.state !== 'running') {
+      if (!waiting) {
+        waiting = true;
+        actx.resume().then(() => { waiting = false; ring(i, vol); }).catch(() => { waiting = false; });
+      }
+      return;
+    }
     const f = BELLS[i][2], t0 = actx.currentTime;
     for (const [m, a, dur] of PARTIALS) {
       const o = actx.createOscillator(), g = actx.createGain();
