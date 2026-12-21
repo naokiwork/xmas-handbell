@@ -83,3 +83,10 @@ body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 .hub-link:hover { opacity: 1; }
 .modal .hub-link, .modal-card .hub-link { display: flex; margin: 10px auto 0; }
 .hub-foot { text-align: center; margin: 8px 0 0; }
+
+/* ---- 全アプリ共通：スマホ表示の仕上げ ---- */
+/* 通知（トースト）が画面の半分の幅で折り返さないように */
+.toast { width: max-content; max-width: min(90vw, 440px); text-align: center; }
+/* 見出しや説明文の最後に1文字だけ残る改行を防ぐ */
+h1, h2, h3, .sub, .hint, .tip, .lead { text-wrap: balance; }
+p { text-wrap: pretty; }

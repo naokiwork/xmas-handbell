@@ -149,7 +149,7 @@
     if (pos === 0 && !startedAt) startedAt = performance.now();
     if (i === song.seq[pos][0]) {
       pos++;
-      if (pos >= song.seq.length) { finish(); return; }
+      if (pos >= song.seq.length) { renderSheet(); finish(); return; }
     } else {
       mistakes++;
       const b = bellEls[i];
@@ -167,7 +167,7 @@
     $('#actions').hidden = mode === 'free';
     bellEls.forEach((b) => b.classList.remove('next'));
     if (mode === 'free') {
-      $('#guide').textContent = 'ベルをタップして、すきに鳴らしてみよう（パソコンは A〜L キー）';
+      $('#guide').textContent = 'ベルをタップして、すきに鳴らしてみよう' + (matchMedia('(hover: hover) and (pointer: fine)').matches ? '（キーボードの A〜L キーでも鳴らせます）' : '');
       return;
     }
     const song = SONGS[mode];
